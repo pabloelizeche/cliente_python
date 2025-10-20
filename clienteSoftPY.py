@@ -19,10 +19,6 @@ def cargar_variables():
     config.read(archivo_config)
 
     api_urls = {
-        "personas": {
-            "listar": config.get('SeccionApi', 'api_personas_url_listar'),
-            "crear": config.get('SeccionApi', 'api_personas_url_crear')
-        },
         "empleados": {
             "listar": config.get('SeccionApi', 'api_empleados_url_listar'),
             "crear": config.get('SeccionApi', 'api_empleados_url_crear')
@@ -58,18 +54,6 @@ def listar(tipo):
                 print(item)
     else:
         print(f"Error {r.status_code}: {r.text}")
-
-def crear_persona():
-    cedula = int(input("Ingrese cédula: "))
-    nombre = input("Ingrese nombre: ")
-    apellido = input("Ingrese apellido: ")
-
-    datos = {
-        "cedula": cedula,
-        "nombre": nombre,
-        "apellido": apellido
-    }
-    enviar_creacion("personas", datos)
 
 def crear_empleado():
     id_empleado = int(input("Ingrese ID Empleado: "))
@@ -125,36 +109,30 @@ def enviar_creacion(tipo, datos):
 #######################################################
 def menu():
     print("\n===== CLIENTE SoftPY =====")
-    print("1. Listar personas")
-    print("2. Crear persona")
-    print("3. Listar empleados")
-    print("4. Crear empleado")
-    print("5. Listar empresas")
-    print("6. Crear empresa")
-    print("7. Listar proyectos")
-    print("8. Crear proyecto")
-    print("9. Salir")
+    print("1. Listar empleados")
+    print("2. Crear empleado")
+    print("3. Listar empresas")
+    print("4. Crear empresa")
+    print("5. Listar proyectos")
+    print("6. Crear proyecto")
+    print("7. Salir")
     print("==========================")
 
     opcion = input("Seleccione una opción: ")
 
     if opcion == '1':
-        listar("personas")
-    elif opcion == '2':
-        crear_persona()
-    elif opcion == '3':
         listar("empleados")
-    elif opcion == '4':
+    elif opcion == '2':
         crear_empleado()
-    elif opcion == '5':
+    elif opcion == '3':
         listar("empresas")
-    elif opcion == '6':
+    elif opcion == '4':
         crear_empresa()
-    elif opcion == '7':
+    elif opcion == '5':
         listar("proyectos")
-    elif opcion == '8':
+    elif opcion == '6':
         crear_proyecto()
-    elif opcion == '9':
+    elif opcion == '7':
         print("Saliendo del cliente...")
         sys.exit(0)
     else:
