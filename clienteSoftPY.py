@@ -23,9 +23,9 @@ def cargar_variables():
             "listar": config.get('SeccionApi', 'api_empleados_url_listar'),
             "crear": config.get('SeccionApi', 'api_empleados_url_crear')
         },
-        "empresas": {
-            "listar": config.get('SeccionApi', 'api_empresas_url_listar'),
-            "crear": config.get('SeccionApi', 'api_empresas_url_crear')
+        "clientes": {
+            "listar": config.get('SeccionApi', 'api_clientes_url_listar'),
+            "crear": config.get('SeccionApi', 'api_clientes_url_crear')
         },
         "proyectos": {
             "listar": config.get('SeccionApi', 'api_proyectos_url_listar'),
@@ -111,8 +111,8 @@ def menu():
     print("\n===== CLIENTE SoftPY =====")
     print("1. Listar empleados")
     print("2. Crear empleado")
-    print("3. Listar empresas")
-    print("4. Crear empresa")
+    print("3. Listar clientes")
+    print("4. Crear cliente")
     print("5. Listar proyectos")
     print("6. Crear proyecto")
     print("7. Salir")
@@ -125,7 +125,7 @@ def menu():
     elif opcion == '2':
         crear_empleado()
     elif opcion == '3':
-        listar("empresas")
+        listar("clientes")
     elif opcion == '4':
         crear_empresa()
     elif opcion == '5':
